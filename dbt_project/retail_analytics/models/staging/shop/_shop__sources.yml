@@ -1,0 +1,16 @@
+
+version: 2
+
+sources:
+  - name: shop
+    description: "Raw retail data extracted from the Supabase shop schema."
+    schema: raw
+
+    tables:
+      - name: categories
+      - name: customers
+      - name: addresses
+      - name: products
+      - name: orders
+      - name: order_items
+      - name: payments

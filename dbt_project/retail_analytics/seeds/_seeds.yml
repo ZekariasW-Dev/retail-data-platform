@@ -1,0 +1,13 @@
+version: 2
+seeds:
+  - name: payment_method_groups
+    description: "Classification of retail payment methods."
+    columns:
+      - name: payment_method
+        description: "Payment method from the source system."
+        data_tests:
+          - not_null
+          - unique
+      - name: payment_group
+        data_tests:
+          - not_null

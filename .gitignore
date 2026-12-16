@@ -5,3 +5,22 @@ __pycache__/
 logs/
 target/
 dbt_packages/
+
+# Python environments
+.venv/
+.venv-dbt/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+
+# dbt generated files
+dbt_project/retail_analytics/target/
+dbt_project/retail_analytics/logs/
+dbt_project/retail_analytics/dbt_packages/
+
+# dbt local configuration
+dbt_project/retail_analytics/.user.yml

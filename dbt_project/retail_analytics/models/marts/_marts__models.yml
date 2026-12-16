@@ -1,0 +1,109 @@
+version: 2
+models:
+  - name: dim_customers
+    description: "Customer dimension with a generated surrogate key."
+    columns:
+      - name: customer_key
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_categories
+    description: "Product category dimension."
+    columns:
+      - name: category_key
+        data_tests:
+          - not_null
+          - unique
+      - name: category_id
+        data_tests:
+          - not_null
+          - unique
+  - name: dim_products
+    description: "Product dimension linked to product categories."
+    columns:
+      - name: product_key
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        data_tests:
+          - not_null
+          - unique
+      - name: category_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_categories')
+                field: category_key
+  - name: dim_addresses
+    description: "Customer address dimension."
+    columns:
+      - name: address_key
+        data_tests:
+          - not_null
+          - unique
+      - name: address_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+  - name: fct_orders
+    description: "One row per order."
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: address_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_addresses')
+                field: address_key
+  - name: fct_order_items
+    description: "One row per order item."
+    columns:
+      - name: order_item_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+  - name: fct_payments
+    description: "One row per payment transaction."
+    columns:
+      - name: payment_id
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key

@@ -1,0 +1,30 @@
+
+# Project name
+name: 'retail_analytics'
+version: '1.0.0'
+
+# dbt profile configuration
+profile: 'retail_analytics'
+
+# Project directories
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Directories removed by dbt clean
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Model configurations
+models:
+  retail_analytics:
+    staging:
+      +materialized: view
+
+    marts:
+      +schema: marts
+      +materialized: table
