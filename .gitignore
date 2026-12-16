@@ -24,3 +24,5 @@ dbt_project/retail_analytics/dbt_packages/
 
 # dbt local configuration
 dbt_project/retail_analytics/.user.yml
+# VS Code local settings
+.vscode/
