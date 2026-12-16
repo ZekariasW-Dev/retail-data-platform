@@ -70,4 +70,14 @@ The pipeline was successfully executed using `python .\src\main.py`.
 
 ## 9. Conclusion
 
-The project implements data cleaning, relationship validation, dbt testing, incremental extraction, batching, retry handling, and logging. The latest verified dbt run completed with 57 passing tests and no failures, warnings, or errors.
+The project implements data cleaning, relationship validation, dbt testing, incremental extraction, batching, retry handling, and logging. The latest verified dbt run completed with 57 passing tests and no failures, warnings, or errors.## 9. Failure and Recovery Demonstration
+A controlled connection failure was simulated by temporarily setting an invalid source database hostname in the PowerShell session.
+Observed results:
+- The first extraction attempt failed to resolve the invalid hostname.
+- The retry mechanism made three connection attempts.
+- The extraction failure was recorded in logs/extraction.log.
+- The temporary environment variable was removed to restore the original .env configuration.
+- The next extraction attempt connected successfully and processed 10 rows.
+This demonstration confirms that connection failures are logged, retries are attempted, and the extraction process can recover after connectivity is restored.
+## 10. Conclusion
+The project implements data cleaning, relationship validation, dbt testing, incremental extraction, batching, retry handling, logging, and pipeline orchestration. The latest verified dbt run completed with 57 passing tests and no failures, warnings, or errors.
