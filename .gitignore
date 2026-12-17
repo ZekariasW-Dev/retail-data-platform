@@ -26,3 +26,5 @@ dbt_project/retail_analytics/dbt_packages/
 dbt_project/retail_analytics/.user.yml
 # VS Code local settings
 .vscode/
+
+data/csv_capstone/
