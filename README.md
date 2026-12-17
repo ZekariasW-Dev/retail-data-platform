@@ -200,7 +200,71 @@ See [Data Quality Report](docs/data_quality.md) for the detailed checks and tran
 - Order-item extraction uses batching.
 - Retry and logging logic is included in the upgraded extraction scripts.
 - The extraction pipeline stops if an individual script fails.
-A separate failure-and-recovery demonstration should be performed and documented as part of the project demonstration.
+A controlled failure-and-recovery demonstration was completed and documented in the data quality report.
 ## 13. Author
 **Zekarias Woreket**
 Online Retail Data Platform — Data Engineering Capstone Project.
+
+## 14. SQL Data Engineering Capstone
+In addition to the main retail data pipeline, this repository includes a CSV-based SQL Data Engineering Capstone implemented in PostgreSQL.
+The implementation is organized in a separate schema named `sql_capstone` inside the existing `retail_warehouse` database.
+### Dataset
+| Dataset | Records |
+|---|---:|
+| Customers | 150 |
+| Products | 20 |
+| Orders | 6,000 |
+| **Total** | **6,170** |
+The original CSV files are excluded from Git using `.gitignore`.
+### Database Design
+Three relational tables were created:
+- `sql_capstone.customers`
+- `sql_capstone.products`
+- `sql_capstone.orders`
+Primary keys and foreign-key relationships enforce data integrity between customers, products, and orders.
+### SQL Analysis
+Five business questions were implemented:
+1. Completed online sales by region, sales channel, and date.
+2. Customer-level spending analysis and customer classification using CASE.
+3. Average order value by product category.
+4. Regional sales ranking using the RANK() window function.
+5. Completed sales analysis using a PostgreSQL view and identification of the highest-revenue product.
+### Key Findings
+| Analysis | Result |
+|---|---|
+| Q1 completed sales | 118,392,967.67 |
+| Q1 qualifying orders | 303 |
+| Q2 qualifying customers | 150 |
+| Highest-spending customer | Grace Wilson |
+| Highest-spending customer total | 32,870,570.67 |
+| Highest average order value category | Technology |
+| Second-ranked sales region | Lagos |
+| Completed sales view records | 5,284 |
+| Highest-revenue product | Laptop |
+| Laptop completed sales | 735,268,212.72 |
+### Additional PostgreSQL Features
+- View: `sql_capstone.vw_completed_sales`
+- Index: `idx_orders_customer_id`
+- Transaction demonstration using UPDATE and ROLLBACK.
+- Function: `sql_capstone.fn_customer_order_summary(p_customer_id)`.
+### SQL Scripts
+The complete implementation is available in:
+`sql/csv_capstone/`
+| File | Description |
+|---|---|
+| `01_create_tables.sql` | Table creation and relationships |
+| `02_question_1.sql` | Completed online sales |
+| `03_question_2.sql` | Customer spending analysis |
+| `04_question_3.sql` | Category average order value |
+| `05_question_4.sql` | Regional sales ranking |
+| `06_question_5.sql` | Completed sales view and top product |
+| `07_index_transaction_function.sql` | Index, transaction, and function |
+See the [SQL Capstone Report](docs/sql_capstone_report.md) for detailed results and reproduction instructions.
+### Reproduction
+1. Connect to the PostgreSQL database.
+2. Create the `sql_capstone` schema if it does not already exist.
+3. Execute `01_create_tables.sql`.
+4. Import the three CSV datasets into their corresponding tables.
+5. Execute the analysis scripts.
+6. Execute the database-object script.
+The CSV datasets must be obtained separately because they are intentionally excluded from version control.
